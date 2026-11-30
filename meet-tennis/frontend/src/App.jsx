@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { rutaPartidos, SECCIONES_PARTIDOS } from './lib/partidos.js';
 
 const LoginView = lazy(() => import('./pages/LoginView.jsx'));
+const QrLoginView = lazy(() => import('./pages/QrLoginView.jsx'));
 const RegisterView = lazy(() => import('./pages/RegisterView.jsx'));
 const PasswordRecoveryView = lazy(() => import('./pages/PasswordRecoveryView.jsx'));
 const DashboardView = lazy(() => import('./pages/DashboardView.jsx'));
@@ -157,6 +158,7 @@ function App() {
           }
         />
         <Route path="/login" element={<LoginView />} />
+        <Route path="/acceso-qr" element={<QrLoginView />} />
         <Route path="/register" element={<RegisterView />} />
         <Route path="/recuperar-contrasena" element={<PasswordRecoveryView key="request" />} />
         <Route path="/restablecer-contrasena" element={<PasswordRecoveryView key="reset" mode="reset" />} />

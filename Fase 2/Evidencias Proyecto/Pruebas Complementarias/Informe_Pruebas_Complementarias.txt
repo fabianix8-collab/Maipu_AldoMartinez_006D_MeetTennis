@@ -1,0 +1,34 @@
+﻿MEETTENNIS — PRUEBAS COMPLEMENTARIAS
+Fecha: 24 de noviembre de 2026; America/Santiago.
+
+1. INTEGRACION HTTP Y CONTROLES DE SEGURIDAD
+Se inicio un proceso propio de la API Express con credenciales sinteticas. El proveedor Supabase se simulo dentro del proceso; cualquier otra salida de red quedo bloqueada. El cliente realizo peticiones HTTP reales a un puerto local dinamico.
+Se evaluaron 17 casos: JSON malformado, cuerpo demasiado grande, ruta inexistente, sesion falsa, modificacion de perfil ajeno, rol jugador frente a monitoreo (incluido correo de respaldo), seis variantes de disponibilidad invalida, resena de seis estrellas, autorresena, comentario demasiado largo, CORS/cabeceras y limite de intentos de login.
+Resultado inicial: 15 aprobados y 2 fallidos. JSON malformado y cuerpo demasiado grande respondian 500.
+Correccion: el manejador global distingue entity.parse.failed (400) y entity.too.large (413), sin exponer el cuerpo recibido ni detalles internos.
+Resultado posterior: 17/17 aprobados. Regresion completa: 77 casos node:test + 31 casos Vitest = 108 aprobados; cero fallos.
+La prueba no acredita RLS desplegado, sesiones reales, consultas PostgreSQL ni seguridad integral.
+
+2. RENDIMIENTO Y ACCESIBILIDAD DEL FRONTEND
+Se sirvio mediante vite preview la compilacion de produccion generada previamente en la carpeta temporal MeetTennis-Entrega-Final/dist. El codigo frontend no cambio desde esa compilacion. URL auditada: http://127.0.0.1:4179/login; sin sesion y con perfiles limpios de Chrome.
+Se conservaron tres informes de movil y tres de escritorio, con sus JSON originales. Las puntuaciones siguientes son medianas de las tres ejecuciones de cada modo. Las condiciones de emulacion y throttling exactas estan en cada JSON y en resumen-resultados.json.
+Movil: rendimiento 75/100; accesibilidad 94/100; buenas practicas 100/100; LCP 8,562 s; FCP 0,762 s; TBT 5,000 ms; CLS 0,000.
+Escritorio: rendimiento 95/100; accesibilidad 94/100; buenas practicas 100/100; LCP 1,532 s; FCP 0,375 s; TBT 0,000 ms; CLS 0,000.
+El puntaje movil varia entre ejecuciones: se informan todas, sin seleccionar solo el mejor resultado. El LCP movil de aproximadamente 8,56 s indica necesidad de optimizacion y no respalda la meta de carga menor a 3 s. El objetivo de puntaje >=80 tampoco se alcanza en la mediana movil.
+Estas mediciones son de laboratorio sobre login local. No describen la latencia de Render, la respuesta de canchas autenticada ni todos los dispositivos reales.
+Hallazgos del informe movil: entrega y descubrimiento del recurso LCP, solicitudes que bloquean renderizado, JavaScript no utilizado e imagenes sin dimensiones explicitas. Accesibilidad: nombres accesibles inconsistentes con etiquetas visibles, ausencia de landmark principal y areas tactiles insuficientes. Deben revisarse los elementos señalados por Lighthouse antes de aplicar cambios.
+
+3. REPRODUCIR
+Desde meet-tennis/backend: node --test test/apiHttp.test.js
+Regresion del backend: npm test
+Para Lighthouse: generar dist con npm run build en frontend; ejecutar npm run preview -- --host 127.0.0.1 --port 4179; auditar /login tres veces por modo.
+Ejemplo CLI: npx lighthouse http://127.0.0.1:4179/login --output=html --output=json --output-path=lighthouse-mobile-1 --chrome-flags=--headless=new --only-categories=performance,accessibility,best-practices --locale=es --no-enable-error-reporting
+Para escritorio agregar --preset=desktop. Chrome debe estar instalado. En estas ejecuciones se uso CHROME_PATH para seleccionar Chrome sin interfaz y los informes se guardaron fuera de dist.
+Fuente oficial: https://developer.chrome.com/docs/lighthouse/overview
+
+4. ARCHIVOS
+api-antes-correccion.txt / api-despues-correccion.txt: evidencia del defecto y comprobacion de la correccion.
+regresion-backend.txt: ejecucion completa de 108 casos.
+lighthouse-*.report.html y .json: seis auditorias originales, con evidencias y recomendaciones.
+mediciones-lighthouse.csv: tabla de las seis ejecuciones.
+resumen-resultados.json: medianas, condiciones y alcance.

@@ -1,5 +1,12 @@
 // Spanish source keys keep API values and translations separate.
 export const english = {
+  "Acceso con QR": "QR sign-in",
+  "Entrarás automáticamente a MeetTennis.": "You will be signed in to MeetTennis automatically.",
+  "Este QR no es válido. Escanea uno de los códigos de presentación.": "This QR code is invalid. Scan one of the presentation codes.",
+  "No se pudo iniciar sesión con este QR. Revisa que la cuenta y su contraseña sigan vigentes.": "Unable to sign in with this QR code. Check that the account and password are still valid.",
+  "No se pudo iniciar sesión. Inténtalo de nuevo.": "Unable to sign in. Please try again.",
+  "No se pudo validar la sesión. Inténtalo de nuevo.": "Unable to validate the session. Please try again.",
+  "Permite el almacenamiento del navegador para iniciar sesión.": "Allow browser storage to sign in.",
   "Raqueta Decathlon Essential 270 g": "Decathlon Essential 270 g Racket",
   "Raqueta de aluminio de 270 g para empezar a jugar al tenis.": "A 270 g aluminium racket for getting started with tennis.",
   "Raqueta Artengo TR190 Lite V2 260 g": "Artengo TR190 Lite V2 260 g Racket",

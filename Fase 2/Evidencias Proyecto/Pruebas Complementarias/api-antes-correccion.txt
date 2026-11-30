@@ -1,0 +1,63 @@
+﻿✖ HTTP-01: JSON malformado devuelve 400 y el contrato de error JSON (651.0308ms)
+✖ HTTP-02: cuerpo JSON mayor al limite devuelve 413 sin exponer el contenido (29.6288ms)
+✔ HTTP-03: una ruta inexistente devuelve 404 con respuesta uniforme (3.1374ms)
+✔ HTTP-04: sesion falsa se rechaza antes de guardar disponibilidad (4.6369ms)
+✔ HTTP-05: un jugador no modifica el perfil de otro usuario (2.1153ms)
+✔ HTTP-06: rol jugador no accede al monitoreo aunque el correo este en el respaldo (4.1275ms)
+✔ HTTP-07: disponibilidad rechaza dias vacios (2.8474ms)
+✔ HTTP-07: disponibilidad rechaza dia fuera de rango (2.4821ms)
+✔ HTTP-07: disponibilidad rechaza hora fuera de formato (2.0523ms)
+✔ HTTP-07: disponibilidad rechaza hora final anterior a inicial (1.8515ms)
+✔ HTTP-07: disponibilidad rechaza modalidad desconocida (1.8431ms)
+✔ HTTP-07: disponibilidad rechaza comuna y cancha simultaneas (1.6572ms)
+✔ HTTP-08: la API de resenas rechaza seis estrellas antes de persistir (2.3315ms)
+✔ HTTP-09: no se permite una autorresena (2.0778ms)
+✔ HTTP-10: comentario de mas de 300 caracteres se rechaza (1.6601ms)
+✔ HTTP-11: CORS permite solo el origen configurado y aplica cabeceras de proteccion (1.7465ms)
+✔ HTTP-12: login limita el undecimo intento sin contactar cuentas reales (12.3988ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 841.1995
+
+✖ failing tests:
+
+test at test\apiHttp.test.js:91:1
+✖ HTTP-01: JSON malformado devuelve 400 y el contrato de error JSON (651.0308ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Pipe/OneDrive/Escritorio/Maipu_AldoMartinez_006D_MeetTennis/meet-tennis/backend/test/apiHttp.test.js:95:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\apiHttp.test.js:103:1
+✖ HTTP-02: cuerpo JSON mayor al limite devuelve 413 sin exponer el contenido (29.6288ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 413
+  
+      at TestContext.<anonymous> (file:///C:/Users/Pipe/OneDrive/Escritorio/Maipu_AldoMartinez_006D_MeetTennis/meet-tennis/backend/test/apiHttp.test.js:105:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

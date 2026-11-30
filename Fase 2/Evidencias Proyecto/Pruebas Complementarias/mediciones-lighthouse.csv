@@ -1,0 +1,7 @@
+﻿"Archivo";"Modo";"Rendimiento";"Accesibilidad";"Buenas practicas";"LCP ms";"FCP ms";"TBT ms";"CLS"
+"lighthouse-desktop-1.report.json";"desktop";"95";"94";"100";"1536.0409";"379.0409";"0";"0"
+"lighthouse-desktop-2.report.json";"desktop";"95";"94";"100";"1531.7429000000002";"374.7429";"0";"0"
+"lighthouse-desktop-3.report.json";"desktop";"95";"94";"100";"1529.0684";"372.0684";"0";"0"
+"lighthouse-mobile-1.report.json";"mobile";"62";"94";"100";"8570.9548";"2095.4322";"431.04519999999957";"0"
+"lighthouse-mobile-2.report.json";"mobile";"75";"94";"100";"8561.8947";"761.8947000000001";"5";"0"
+"lighthouse-mobile-3.report.json";"mobile";"75";"94";"100";"8558.0489";"758.0489";"0";"0"

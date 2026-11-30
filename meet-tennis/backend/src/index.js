@@ -119,6 +119,18 @@ app.use((req, res) => {
 
 // Manejador global de errores de Express (debe conservar los 4 parámetros).
 app.use((err, req, res, _next) => {
+  // Los errores de entrada del parser no son fallos internos del servidor.
+  // No incluir el cuerpo recibido ni detalles de la excepcion en la respuesta.
+  if (err.type === 'entity.parse.failed' || err.type === 'entity.too.large') {
+    const demasiadoGrande = err.type === 'entity.too.large';
+    return res.status(demasiadoGrande ? 413 : 400).json({
+      success: false,
+      data: null,
+      error: demasiadoGrande
+        ? 'El cuerpo de la solicitud supera el tamaño permitido.'
+        : 'El cuerpo de la solicitud debe ser un JSON válido.',
+    });
+  }
   console.error('[ExpressError]', err);
   res.status(500).json({
     success: false,

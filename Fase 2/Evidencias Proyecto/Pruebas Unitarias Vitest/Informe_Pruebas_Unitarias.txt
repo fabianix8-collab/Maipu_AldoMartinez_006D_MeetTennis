@@ -1,0 +1,78 @@
+﻿MEETTENNIS — PRUEBAS UNITARIAS CON VITEST
+Ejecución: 24 de noviembre de 2026 a las 10:15:24 p. m. (America/Santiago)
+Entorno: Windows; Node.js 24.21.0; npm 11.19.0; Vitest 5.1.1.
+Resultado observado: 4 archivos; 31 pruebas aprobadas; 0 fallidas; 0 omitidas. Código de salida 0.
+Los nueve escenarios solicitados tienen 13 casos explícitos; otros 18 casos verifican límites y variantes. No son 31 funcionalidades diferentes.
+
+QUÉ SE PROBÓ
+UT-01. Puntos por victoria
+Datos: Jugador 4ta frente a 3ra/4ta/5ta.
+Esperado y comprobado: 40 / 25 / 10 puntos.
+Archivo: meet-tennis/backend/unit/ranking.spec.js. Casos: 3. APROBADO.
+
+UT-02. Puntos por derrota
+Datos: Jugador 4ta frente a 3ra/4ta/5ta.
+Esperado y comprobado: −5 / −15 / −25 puntos.
+Archivo: meet-tennis/backend/unit/ranking.spec.js. Casos: 3. APROBADO.
+
+UT-03. Ascenso con 9 victorias de 10
+Datos: Diez partidos válidos; nueve victorias (90 %).
+Esperado y comprobado: puedeAscender = true; siguiente categoría 3ra.
+Archivo: meet-tennis/backend/unit/ranking.spec.js. Casos: 1. APROBADO.
+
+UT-04. Sin ascenso con 8 victorias de 10
+Datos: Diez partidos válidos; ocho victorias (80 %).
+Esperado y comprobado: puedeAscender = false.
+Archivo: meet-tennis/backend/unit/ranking.spec.js. Casos: 1. APROBADO.
+
+UT-05. Sin ascenso con solo 9 partidos
+Datos: Nueve partidos válidos y nueve victorias.
+Esperado y comprobado: puedeAscender = false; mínimo diez.
+Archivo: meet-tennis/backend/unit/ranking.spec.js. Casos: 1. APROBADO.
+
+UT-06. Intervalo horario compatible
+Datos: Lunes 18:00–20:00 y lunes 19:00–21:00.
+Esperado y comprobado: Lunes 19:00–20:00.
+Archivo: meet-tennis/backend/unit/matchmaking.spec.js. Casos: 1. APROBADO.
+
+UT-07. Horarios incompatibles
+Datos: Lunes 18:00–19:00 y lunes 20:00–21:00.
+Esperado y comprobado: null para intervalo; [] para coincidencias.
+Archivo: meet-tennis/backend/unit/matchmaking.spec.js. Casos: 1. APROBADO.
+
+UT-08. Distancia entre coordenadas
+Datos: (lat 0, lon 0) y (lat 0, lon 1).
+Esperado y comprobado: 111,195 km, tolerancia aproximada 0,0005 km.
+Archivo: meet-tennis/backend/unit/distancia.spec.js. Casos: 1. APROBADO.
+
+UT-09. Reseña de seis estrellas
+Datos: Calificación numérica 6.
+Esperado y comprobado: esCalificacionValida = false.
+Archivo: meet-tennis/backend/unit/resenas.spec.js. Casos: 1. APROBADO.
+
+CONDICIONES DE ASCENSO
+Los partidos de las pruebas están confirmados y corresponden a la categoría actual del jugador, ante rivales de igual categoría, salvo el caso explícito de exclusión por categoría inferior. No se recomienda ascenso con nueve partidos aunque la efectividad sea 100 %. La regla real requiere al menos diez partidos válidos y efectividad >=85 %.
+
+AISLAMIENTO Y ALCANCE
+La suite importa funciones de src/lib; no importa Express, no lee .env, no utiliza tokens ni realiza peticiones a Supabase. Se ejercita la lógica real que usan las rutas. El intervalo compatible se calcula en lib/matchmaking.js; la ruta mantiene su contrato de coincidencias. La ruta de reseñas continúa convirtiendo la entrada a Number y utiliza la misma regla extraída a lib/resenas.js.
+Estas son pruebas unitarias; no acreditan login, correo, persistencia ni aceptación de un flujo completo con cuentas de Supabase.
+
+CÓMO REPRODUCIR
+Desde la raíz del repositorio:
+cd meet-tennis/backend
+npm ci
+npx vitest run
+Equivalente: npm run test:unit
+Para ver cada caso: npm run test:unit -- --reporter=verbose
+Para toda la regresión de backend: npm test (60 casos node:test + 31 casos Vitest = 91 aprobados en la comprobación completa).
+Node.js 24 es la versión de referencia del proyecto y de CI; Vitest 5 requiere Node >=22.12.0.
+
+ARCHIVOS DE EVIDENCIA
+captura-terminal-vitest.png: captura real de la ventana dedicada de terminal, tomada después de ejecutar la suite; no es un montaje ni una imagen generada.
+salida-vitest.txt: salida original de la ejecución capturada.
+resultados-vitest.json: resultados por archivo y caso, con tiempos y estado, generados por el reporter JSON de Vitest.
+ejecucion-completa.txt: registro de npm test con ambas suites de backend.
+matriz-pruebas-unitarias.csv: tabla de los nueve escenarios, compatible con Excel.
+
+La captura y su JSON corresponden a la misma ejecución. Los tiempos de otras ejecuciones pueden variar.
+Documentación oficial: https://vitest.dev/guide/

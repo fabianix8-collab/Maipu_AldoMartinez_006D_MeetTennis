@@ -1,0 +1,196 @@
+{
+  "fecha": "2026-11-24",
+  "zona": "America/Santiago",
+  "alcance": "Frontend local de produccion, pagina /login sin sesion; tres auditorias por modo. No mide Render, Supabase ni pantallas autenticadas.",
+  "runs": [
+    {
+      "file": "lighthouse-desktop-1.report.json",
+      "mode": "desktop",
+      "url": "http://127.0.0.1:4179/login",
+      "fetchTime": "2026-11-25T01:29:34.988Z",
+      "lighthouse": "13.6.0",
+      "performance": 95,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 1536.0409,
+      "fcpMs": 379.0409,
+      "tbtMs": 0,
+      "cls": 0,
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "throttlingMethod": "simulate"
+    },
+    {
+      "file": "lighthouse-desktop-2.report.json",
+      "mode": "desktop",
+      "url": "http://127.0.0.1:4179/login",
+      "fetchTime": "2026-11-25T01:29:49.623Z",
+      "lighthouse": "13.6.0",
+      "performance": 95,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 1531.7429000000002,
+      "fcpMs": 374.7429,
+      "tbtMs": 0,
+      "cls": 0,
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "throttlingMethod": "simulate"
+    },
+    {
+      "file": "lighthouse-desktop-3.report.json",
+      "mode": "desktop",
+      "url": "http://127.0.0.1:4179/login",
+      "fetchTime": "2026-11-25T01:30:03.973Z",
+      "lighthouse": "13.6.0",
+      "performance": 95,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 1529.0684,
+      "fcpMs": 372.0684,
+      "tbtMs": 0,
+      "cls": 0,
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "throttlingMethod": "simulate"
+    },
+    {
+      "file": "lighthouse-mobile-1.report.json",
+      "mode": "mobile",
+      "url": "http://127.0.0.1:4179/login",
+      "fetchTime": "2026-11-25T01:28:50.178Z",
+      "lighthouse": "13.6.0",
+      "performance": 62,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 8570.9548,
+      "fcpMs": 2095.4322,
+      "tbtMs": 431.04519999999957,
+      "cls": 0,
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "throttlingMethod": "simulate"
+    },
+    {
+      "file": "lighthouse-mobile-2.report.json",
+      "mode": "mobile",
+      "url": "http://127.0.0.1:4179/login",
+      "fetchTime": "2026-11-25T01:29:05.390Z",
+      "lighthouse": "13.6.0",
+      "performance": 75,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 8561.8947,
+      "fcpMs": 761.8947000000001,
+      "tbtMs": 5,
+      "cls": 0,
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "throttlingMethod": "simulate"
+    },
+    {
+      "file": "lighthouse-mobile-3.report.json",
+      "mode": "mobile",
+      "url": "http://127.0.0.1:4179/login",
+      "fetchTime": "2026-11-25T01:29:20.290Z",
+      "lighthouse": "13.6.0",
+      "performance": 75,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 8558.0489,
+      "fcpMs": 758.0489,
+      "tbtMs": 0,
+      "cls": 0,
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "throttlingMethod": "simulate"
+    }
+  ],
+  "medianas": {
+    "mobile": {
+      "performance": 75,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 8561.8947,
+      "fcpMs": 761.8947000000001,
+      "tbtMs": 5,
+      "cls": 0
+    },
+    "desktop": {
+      "performance": 95,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "lcpMs": 1531.7429000000002,
+      "fcpMs": 374.7429,
+      "tbtMs": 0,
+      "cls": 0
+    }
+  },
+  "api": {
+    "tipo": "Peticiones HTTP reales a Express; Supabase Auth y consulta de rol simuladas; bloqueadas todas las demas salidas de red del proceso hijo.",
+    "antes": {
+      "casos": 17,
+      "aprobados": 15,
+      "fallos": 2
+    },
+    "despues": {
+      "casos": 17,
+      "aprobados": 17,
+      "fallos": 0
+    },
+    "regresionBackend": {
+      "nodeTest": 77,
+      "vitest": 31,
+      "total": 108,
+      "fallos": 0
+    },
+    "correcciones": [
+      {
+        "caso": "JSON malformado",
+        "antes": 500,
+        "despues": 400
+      },
+      {
+        "caso": "Cuerpo mayor al limite",
+        "antes": 500,
+        "despues": 413
+      }
+    ]
+  }
+}

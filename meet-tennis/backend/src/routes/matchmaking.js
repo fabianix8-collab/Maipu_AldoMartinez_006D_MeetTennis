@@ -4,6 +4,9 @@ import { createClient } from '@supabase/supabase-js';
 import { requireAuth } from '../middleware/auth.js';
 import { esCanchaVigente, nombresCanchasVigentes } from '../lib/catalogoCanchas.js';
 import { distanciaKm, esUuid, extraerComuna, hoyChile } from '../lib/utils.js';
+import { calcularCoincidencias } from '../lib/matchmaking.js';
+
+export { calcularCoincidencias, seCruzan } from '../lib/matchmaking.js';
 
 dotenv.config();
 
@@ -64,32 +67,6 @@ function formatearSolicitud(solicitud) {
     hora_desde: hhmm(solicitud.hora_desde),
     hora_hasta: hhmm(solicitud.hora_hasta),
   };
-}
-
-export function seCruzan(a, b) {
-  return (
-    a.dias.some((dia) => b.dias.includes(dia)) && a.desde < b.hasta && b.desde < a.hasta
-  );
-}
-
-// Coincidencias entre mis bloques y los del rival: pares (mi bloque,
-// bloque del rival) que comparten día y horario. Cada bloque del rival
-// se incluye una sola vez, aunque cruce con varios bloques propios,
-// para no mostrar horarios duplicados.
-export function calcularCoincidencias(misSlots, rivalSlots) {
-  const coincidencias = [];
-  const vistos = new Set();
-
-  for (const miSlot of misSlots) {
-    for (const rivalSlot of rivalSlots) {
-      if (seCruzan(miSlot, rivalSlot) && !vistos.has(rivalSlot.id)) {
-        vistos.add(rivalSlot.id);
-        coincidencias.push({ miSlot, rivalSlot });
-      }
-    }
-  }
-
-  return coincidencias;
 }
 
 // Punto de referencia de un jugador según las zonas de su disponibilidad:

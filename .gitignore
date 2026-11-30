@@ -8,6 +8,7 @@ dist-ssr/
 .env.*
 !.env.example
 .local/
+/QR-Presentacion/
 *.local
 *.log
 

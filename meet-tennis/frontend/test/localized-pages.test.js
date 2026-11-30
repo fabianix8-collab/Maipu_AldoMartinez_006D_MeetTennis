@@ -24,6 +24,7 @@ function render(Component, props = {}, route = '/') {
 test('all app pages, invitation screens and recovery screens render in Spanish and English', async () => {
   const cases = [
     ['LoginView', {}, '/', 'Iniciar sesión', 'Sign in'],
+    ['QrLoginView', {}, '/acceso-qr', 'Acceso con QR', 'QR sign-in'],
     ['RegisterView', {}, '/', 'Crear cuenta', 'Create account'],
     ['PasswordRecoveryView', {}, '/recuperar-contrasena', '¿Olvidaste tu contraseña?', 'Forgot your password?'],
     ['PasswordRecoveryView', { mode: 'reset' }, '/restablecer-contrasena', 'Restablecer contraseña', 'Reset password'],

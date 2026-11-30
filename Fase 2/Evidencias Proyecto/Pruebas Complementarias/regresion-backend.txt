@@ -1,0 +1,115 @@
+﻿
+> backend@1.0.0 test
+> npm run test:node && npm run test:unit
+
+
+> backend@1.0.0 test:node
+> node --test
+
+✔ HTTP-01: JSON malformado devuelve 400 y el contrato de error JSON (641.254ms)
+✔ HTTP-02: cuerpo JSON mayor al limite devuelve 413 sin exponer el contenido (4.6497ms)
+✔ HTTP-03: una ruta inexistente devuelve 404 con respuesta uniforme (2.0106ms)
+✔ HTTP-04: sesion falsa se rechaza antes de guardar disponibilidad (5.995ms)
+✔ HTTP-05: un jugador no modifica el perfil de otro usuario (3.2055ms)
+✔ HTTP-06: rol jugador no accede al monitoreo aunque el correo este en el respaldo (4.0023ms)
+✔ HTTP-07: disponibilidad rechaza dias vacios (1.8978ms)
+✔ HTTP-07: disponibilidad rechaza dia fuera de rango (1.8932ms)
+✔ HTTP-07: disponibilidad rechaza hora fuera de formato (1.87ms)
+✔ HTTP-07: disponibilidad rechaza hora final anterior a inicial (1.6497ms)
+✔ HTTP-07: disponibilidad rechaza modalidad desconocida (1.4624ms)
+✔ HTTP-07: disponibilidad rechaza comuna y cancha simultaneas (1.4567ms)
+✔ HTTP-08: la API de resenas rechaza seis estrellas antes de persistir (1.743ms)
+✔ HTTP-09: no se permite una autorresena (1.0546ms)
+✔ HTTP-10: comentario de mas de 300 caracteres se rechaza (1.0039ms)
+✔ HTTP-11: CORS permite solo el origen configurado y aplica cabeceras de proteccion (1.2222ms)
+✔ HTTP-12: login limita el undecimo intento sin contactar cuentas reales (10.5615ms)
+✔ el catálogo exige ubicaciones en Santiago, fuentes y recintos sin duplicados (2.4514ms)
+✔ se rechazan ID retirados y los errores de base de datos no se confunden con una cancha vigente (0.8877ms)
+✔ se conservan las dos canchas de Bonilla en los puntos distintos del usuario (0.3212ms)
+✔ los recintos descartados no forman parte de la oferta vigente (0.3785ms)
+✔ la sincronización conserva ID equivalentes y nunca reutiliza los de canchas retiradas (1.2448ms)
+✔ el redondeo de PostgREST no provoca actualizaciones perpetuas y un punto desplazado sí se corrige (1.447ms)
+◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+✔ los eventos llegan solo a ambos participantes, incluyendo sus otras pestañas (1.9314ms)
+✔ el stream envía listo y elimina la suscripción al cerrar la conexión (0.8048ms)
+✔ leer mensajes sin llegar al final no confirma lectura; usuarios ajenos no acceden (8.7317ms)
+✔ la lectura verifica pertenencia, mensaje del hilo y avanza hasta su fecha exacta (2.2443ms)
+✔ no se puede confirmar la lectura de un chat ajeno o de un mensaje inexistente (3.427ms)
+✔ solo se avisa de un envío después de guardar el mensaje y verificar el chat (4.7604ms)
+✔ selecciona un perfil sin correo, foto ni cuenta de acceso (2.0636ms)
+✔ conserva toda cuenta de acceso aunque no tenga correo ni foto (0.311ms)
+✔ conserva perfiles que tengan cualquiera de los datos de contacto o foto (0.3267ms)
+✔ protege administradores y rechaza identificadores inválidos (0.2437ms)
+✔ una consulta fallida de Auth no se interpreta como cuentas ausentes (0.5564ms)
+✔ cada recinto del catálogo abre su punto verificado o su dirección municipal explícita (7.987ms)
+✔ el mapa utiliza el punto verificado aunque la avenida tenga varias canchas (0.338ms)
+✔ no convierte coordenadas ausentes en cero ni muestra NaN en el mapa (0.3613ms)
+✔ Cómo llegar usa enlaces universales de Google Maps con el mismo destino que el mapa (9.0483ms)
+✔ Cómo llegar utiliza la ubicación obtenida en Cerca de mí sin cambiar el destino (3.7938ms)
+✔ sin un origen válido se deja que Maps determine la ubicación; nunca se convierte un dato ausente en cero (0.4003ms)
+✔ Iniciar navegación respeta auto o a pie y deja que Maps tome la posición actual al salir (0.8357ms)
+◇ injected env (4) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+✔ seCruzan: comparte día y horario (1.3768ms)
+✔ calcularCoincidencias: cada bloque del rival aparece una sola vez (0.7701ms)
+✔ calcularCoincidencias: bloques distintos del rival sí se listan (1.5385ms)
+✔ calcularCoincidencias: sin cruces devuelve lista vacía (0.2398ms)
+◇ injected env (2) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+✔ cada aviso abre el elemento exacto en Solicitudes, Próximos partidos o Mis partidos (27.9195ms)
+✔ solicitudes y resultados incluyen el destino cartográfico de su cancha, aunque ya no esté en el selector (3.5587ms)
+✔ los destinos separan solicitudes y resultados y rechazan fragmentos desconocidos (0.1933ms)
+◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+✔ los destinos se limitan a orígenes configurados y HTTPS en producción (1.7106ms)
+✔ solicitar el enlace usa la clave pública y responde igual para correos existentes y desconocidos (32.9483ms)
+✔ correos y redirecciones inválidos se rechazan antes de contactar a Supabase (0.2819ms)
+✔ el cambio valida la sesión, actualiza solamente a su usuario y finaliza las sesiones renovables (4.1761ms)
+✔ una sesión falsa o vencida nunca puede actualizar la contraseña (1.1689ms)
+✔ la contraseña anterior o débil permite corregir el formulario con un mensaje claro (0.9798ms)
+✔ los límites de recuperación y login no comparten el contador de una misma IP (0.1942ms)
+✔ la promoción requiere correos explícitos y solo escribe con --aplicar (1.7846ms)
+✔ solo se selecciona el correo solicitado aunque otros jugadores compartan el nombre (0.5075ms)
+✔ los jugadores sin categoría compiten en 5ta (1.8975ms)
+✔ la categoría superior de 1ra no existe (0.2022ms)
+✔ relación entre categorías (1ra es la más alta) (0.1866ms)
+✔ puntos por resultado según la categoría del rival (0.2688ms)
+✔ el mismo partido se ve al revés desde el rival (0.1999ms)
+✔ ganar a una categoría inferior no es victoria válida (0.2226ms)
+✔ los puntos nunca bajan de 0 (0.5066ms)
+✔ solo suman los partidos jugados en la categoría actual (0.2548ms)
+✔ estadísticas y racha (partidos del más reciente al más antiguo) (1.9244ms)
+✔ para ascender se necesitan 10 partidos válidos y 85% de victorias (0.8072ms)
+✔ en 1ra categoría no hay ascenso (0.4162ms)
+✔ el progreso de ascenso excluye rivales inferiores y partidos de categorías anteriores (2.7666ms)
+✔ el progreso no redondea hacia arriba el umbral de ascenso y admite exactamente el 85% (0.7319ms)
+✔ extrae la comuna de la dirección de una cancha (1.264ms)
+✔ distancia entre dos puntos de Santiago (0.3201ms)
+✔ valida ids de usuario antes de usarlos en filtros (0.3741ms)
+✔ suma días cruzando fin de mes y de año (1.4636ms)
+✔ la asistencia se confirma solo el día antes o el mismo día (0.3002ms)
+✔ esImagenValida reconoce formatos reales por sus magic bytes (0.3743ms)
+✔ esImagenValida rechaza archivos que no son imágenes (0.2304ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 825.4494
+
+> backend@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v5.1.1 C:/Users/Pipe/OneDrive/Escritorio/Maipu_AldoMartinez_006D_MeetTennis/meet-tennis/backend
+
+
+ Test Files  4 passed (4)
+      Tests  31 passed (31)
+   Start at  22:30:39
+   Duration  301ms (transform 45%, import 32%, worker 12%, tests 10%)
+

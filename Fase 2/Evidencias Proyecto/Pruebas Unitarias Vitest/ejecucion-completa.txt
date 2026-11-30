@@ -1,0 +1,98 @@
+﻿
+> backend@1.0.0 test
+> npm run test:node && npm run test:unit
+
+
+> backend@1.0.0 test:node
+> node --test
+
+✔ el catálogo exige ubicaciones en Santiago, fuentes y recintos sin duplicados (2.3166ms)
+✔ se rechazan ID retirados y los errores de base de datos no se confunden con una cancha vigente (1.255ms)
+✔ se conservan las dos canchas de Bonilla en los puntos distintos del usuario (0.3454ms)
+✔ los recintos descartados no forman parte de la oferta vigente (0.4219ms)
+✔ la sincronización conserva ID equivalentes y nunca reutiliza los de canchas retiradas (1.7698ms)
+✔ el redondeo de PostgREST no provoca actualizaciones perpetuas y un punto desplazado sí se corrige (0.2868ms)
+◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+✔ los eventos llegan solo a ambos participantes, incluyendo sus otras pestañas (2.8149ms)
+✔ el stream envía listo y elimina la suscripción al cerrar la conexión (1.4818ms)
+✔ leer mensajes sin llegar al final no confirma lectura; usuarios ajenos no acceden (8.4457ms)
+✔ la lectura verifica pertenencia, mensaje del hilo y avanza hasta su fecha exacta (2.302ms)
+✔ no se puede confirmar la lectura de un chat ajeno o de un mensaje inexistente (1.6515ms)
+✔ solo se avisa de un envío después de guardar el mensaje y verificar el chat (4.4173ms)
+✔ selecciona un perfil sin correo, foto ni cuenta de acceso (2.1916ms)
+✔ conserva toda cuenta de acceso aunque no tenga correo ni foto (0.3147ms)
+✔ conserva perfiles que tengan cualquiera de los datos de contacto o foto (0.3806ms)
+✔ protege administradores y rechaza identificadores inválidos (0.2954ms)
+✔ una consulta fallida de Auth no se interpreta como cuentas ausentes (0.5918ms)
+✔ cada recinto del catálogo abre su punto verificado o su dirección municipal explícita (5.374ms)
+✔ el mapa utiliza el punto verificado aunque la avenida tenga varias canchas (0.272ms)
+✔ no convierte coordenadas ausentes en cero ni muestra NaN en el mapa (1.745ms)
+✔ Cómo llegar usa enlaces universales de Google Maps con el mismo destino que el mapa (7.369ms)
+✔ Cómo llegar utiliza la ubicación obtenida en Cerca de mí sin cambiar el destino (6.4471ms)
+✔ sin un origen válido se deja que Maps determine la ubicación; nunca se convierte un dato ausente en cero (0.8138ms)
+✔ Iniciar navegación respeta auto o a pie y deja que Maps tome la posición actual al salir (1.944ms)
+◇ injected env (4) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+✔ seCruzan: comparte día y horario (1.1525ms)
+✔ calcularCoincidencias: cada bloque del rival aparece una sola vez (0.2101ms)
+✔ calcularCoincidencias: bloques distintos del rival sí se listan (0.7129ms)
+✔ calcularCoincidencias: sin cruces devuelve lista vacía (0.159ms)
+◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+✔ cada aviso abre el elemento exacto en Solicitudes, Próximos partidos o Mis partidos (37.937ms)
+✔ solicitudes y resultados incluyen el destino cartográfico de su cancha, aunque ya no esté en el selector (3.004ms)
+✔ los destinos separan solicitudes y resultados y rechazan fragmentos desconocidos (0.3197ms)
+◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+✔ los destinos se limitan a orígenes configurados y HTTPS en producción (1.4915ms)
+✔ solicitar el enlace usa la clave pública y responde igual para correos existentes y desconocidos (29.9002ms)
+✔ correos y redirecciones inválidos se rechazan antes de contactar a Supabase (0.3736ms)
+✔ el cambio valida la sesión, actualiza solamente a su usuario y finaliza las sesiones renovables (6.3064ms)
+✔ una sesión falsa o vencida nunca puede actualizar la contraseña (1.7512ms)
+✔ la contraseña anterior o débil permite corregir el formulario con un mensaje claro (1.4726ms)
+✔ los límites de recuperación y login no comparten el contador de una misma IP (0.3128ms)
+✔ la promoción requiere correos explícitos y solo escribe con --aplicar (2.6043ms)
+✔ solo se selecciona el correo solicitado aunque otros jugadores compartan el nombre (0.6699ms)
+✔ los jugadores sin categoría compiten en 5ta (2.4471ms)
+✔ la categoría superior de 1ra no existe (0.2425ms)
+✔ relación entre categorías (1ra es la más alta) (0.2694ms)
+✔ puntos por resultado según la categoría del rival (0.4352ms)
+✔ el mismo partido se ve al revés desde el rival (0.2297ms)
+✔ ganar a una categoría inferior no es victoria válida (0.1869ms)
+✔ los puntos nunca bajan de 0 (0.4927ms)
+✔ solo suman los partidos jugados en la categoría actual (0.2497ms)
+✔ estadísticas y racha (partidos del más reciente al más antiguo) (2.0853ms)
+✔ para ascender se necesitan 10 partidos válidos y 85% de victorias (0.5639ms)
+✔ en 1ra categoría no hay ascenso (0.2175ms)
+✔ el progreso de ascenso excluye rivales inferiores y partidos de categorías anteriores (0.3035ms)
+✔ el progreso no redondea hacia arriba el umbral de ascenso y admite exactamente el 85% (0.6537ms)
+✔ extrae la comuna de la dirección de una cancha (1.3277ms)
+✔ distancia entre dos puntos de Santiago (0.373ms)
+✔ valida ids de usuario antes de usarlos en filtros (0.3354ms)
+✔ suma días cruzando fin de mes y de año (1.3088ms)
+✔ la asistencia se confirma solo el día antes o el mismo día (0.2285ms)
+✔ esImagenValida reconoce formatos reales por sus magic bytes (0.3449ms)
+✔ esImagenValida rechaza archivos que no son imágenes (0.2325ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 563.3068
+
+> backend@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v5.1.1 C:/Users/Pipe/OneDrive/Escritorio/Maipu_AldoMartinez_006D_MeetTennis/meet-tennis/backend
+
+
+ Test Files  4 passed (4)
+      Tests  31 passed (31)
+   Start at  22:13:06
+   Duration  240ms (import 48%, worker 19%, transform 17%, tests 16%, environment 1%)
+

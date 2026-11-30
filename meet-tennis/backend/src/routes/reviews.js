@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
 import { requireAuth } from '../middleware/auth.js';
 import { esUuid, hoyChile } from '../lib/utils.js';
+import { esCalificacionValida } from '../lib/resenas.js';
 
 dotenv.config();
 
@@ -204,7 +205,7 @@ router.post('/', async (req, res) => {
     }
 
     const nota = Number(calificacion);
-    if (!Number.isInteger(nota) || nota < 1 || nota > 5) {
+    if (!esCalificacionValida(nota)) {
       return res.status(400).json({
         success: false,
         data: null,

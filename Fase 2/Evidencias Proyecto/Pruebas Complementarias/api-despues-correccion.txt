@@ -1,0 +1,25 @@
+﻿✔ HTTP-01: JSON malformado devuelve 400 y el contrato de error JSON (428.1171ms)
+✔ HTTP-02: cuerpo JSON mayor al limite devuelve 413 sin exponer el contenido (4.9685ms)
+✔ HTTP-03: una ruta inexistente devuelve 404 con respuesta uniforme (2.1868ms)
+✔ HTTP-04: sesion falsa se rechaza antes de guardar disponibilidad (5.0384ms)
+✔ HTTP-05: un jugador no modifica el perfil de otro usuario (2.2611ms)
+✔ HTTP-06: rol jugador no accede al monitoreo aunque el correo este en el respaldo (3.4422ms)
+✔ HTTP-07: disponibilidad rechaza dias vacios (1.7639ms)
+✔ HTTP-07: disponibilidad rechaza dia fuera de rango (1.66ms)
+✔ HTTP-07: disponibilidad rechaza hora fuera de formato (1.6247ms)
+✔ HTTP-07: disponibilidad rechaza hora final anterior a inicial (1.8722ms)
+✔ HTTP-07: disponibilidad rechaza modalidad desconocida (1.5567ms)
+✔ HTTP-07: disponibilidad rechaza comuna y cancha simultaneas (1.5816ms)
+✔ HTTP-08: la API de resenas rechaza seis estrellas antes de persistir (1.7241ms)
+✔ HTTP-09: no se permite una autorresena (1.2265ms)
+✔ HTTP-10: comentario de mas de 300 caracteres se rechaza (1.1808ms)
+✔ HTTP-11: CORS permite solo el origen configurado y aplica cabeceras de proteccion (1.4175ms)
+✔ HTTP-12: login limita el undecimo intento sin contactar cuentas reales (9.4504ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 564.3126
